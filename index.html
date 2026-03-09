@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для моей кисоньки ❤️</title>
+  <style>
+    :root {
+      --bg-start: #ffe6ea;
+      --bg-end: #ffc0cb;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --text-main: #7a3651;
+      --text-soft: #9b5b73;
+      --accent: #ff5f8f;
+      --accent-dark: #f1457c;
+      --shadow: 0 18px 50px rgba(176, 66, 108, 0.18);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --transition: 0.35s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* =========================
+         ДОПОЛНИТЕЛЬНЫЙ ФОН
+       ========================= */
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.45;
+      animation: driftOrb linear infinite;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      left: -60px;
+      top: 10%;
+      background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.08) 70%);
+      animation-duration: 16s;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      top: 40%;
+      background: radial-gradient(circle, rgba(255,204,220,0.8) 0%, rgba(255,204,220,0.08) 72%);
+      animation-duration: 20s;
+      animation-direction: reverse;
+    }
+
+    .orb-3 {
+      width: 220px;
+      height: 220px;
+      left: 20%;
+      bottom: -50px;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.05) 68%);
+      animation-duration: 18s;
+    }
+
+    @keyframes driftOrb {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(25px, -30px, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* Фоновые сердечки */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -12vh;
+      color: rgba(255, 255, 255, 0.65);
+      filter: drop-shadow(0 4px 8px rgba(255, 105, 145, 0.12));
+      user-select: none;
+      animation-name: floatHeart;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      60% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(var(--drift, 0px)) scale(1.15) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    /* Блёстки */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: var(--size, 8px);
+      height: var(--size, 8px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.1) 70%, transparent 100%);
+      opacity: 0;
+      animation: sparkleTwinkle var(--dur, 5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      box-shadow:
+        0 0 10px rgba(255,255,255,0.5),
+        0 0 18px rgba(255,228,236,0.4);
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.4) rotate(0deg);
+      }
+      20% {
+        opacity: 0.8;
+        transform: scale(1) rotate(30deg);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.7) rotate(60deg);
+      }
+      70% {
+        opacity: 0.9;
+        transform: scale(1.05) rotate(90deg);
+      }
+    }
+
+    .app {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      width: min(100%, 500px);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: cardFloat 5.5s ease-in-out infinite;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.5), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(255, 211, 223, 0.55), transparent 35%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        120deg,
+        transparent 35%,
+        rgba(255,255,255,0.2) 45%,
+        rgba(255,255,255,0.55) 50%,
+        rgba(255,255,255,0.2) 55%,
+        transparent 65%
+      );
+      transform: translateX(-130%) rotate(10deg);
+      animation: cardShine 9s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes cardShine {
+      0%, 72%, 100% {
+        transform: translateX(-130%) rotate(10deg);
+      }
+      82% {
+        transform: translateX(130%) rotate(10deg);
+      }
+    }
+
+    .card-header,
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 16px;
+      animation: headerFadeDown 0.9s ease both;
+    }
+
+    @keyframes headerFadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.7rem;
+      color: var(--text-main);
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.35);
+    }
+
+    .card-subtitle {
+      margin: 6px 0 0;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .page-content {
+      min-height: 540px;
+      transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
+      position: relative;
+    }
+
+    .page-content.fade-out {
+      opacity: 0;
+      transform: translateX(-14px) scale(0.985);
+      filter: blur(6px);
+    }
+
+    .page-content.fade-in {
+      animation: pageIn 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .page-content.page-turn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255,255,255,0.08) 35%,
+        rgba(255,255,255,0.65) 50%,
+        rgba(255,255,255,0.08) 65%,
+        transparent 100%
+      );
+      transform: translateX(-120%);
+      animation: turnShine 0.65s ease;
+      pointer-events: none;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px) scale(0.985);
+        filter: blur(8px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateX(-2px) scale(1.01);
+        filter: blur(0);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes turnShine {
+      from {
+        transform: translateX(-120%);
+      }
+      to {
+        transform: translateX(120%);
+      }
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 24px rgba(255, 105, 145, 0.12);
+      animation: badgePop 0.7s ease both;
+    }
+
+    @keyframes badgePop {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .page-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+
+    /* Фиксированная зона для обычных фото */
+    .photo-stage {
+      height: 350px;
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .photo-stage.photo-count-1 .photo-frame {
+      max-width: 100%;
+    }
+
+    .photo-stage.photo-count-2 .photo-frame,
+    .photo-stage.photo-count-3 .photo-frame {
+      flex: 1 1 0;
+    }
+
+    .photo-frame {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(176, 66, 108, 0.12);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      animation: frameBreath 4.2s ease-in-out infinite;
+    }
+
+    .photo-frame:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .photo-frame:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-6px) rotate(-1.2deg) scale(1.02);
+      box-shadow: 0 18px 30px rgba(176, 66, 108, 0.2);
+    }
+
+    @keyframes frameBreath {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-4px) scale(1.01);
+      }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+      background: rgba(255, 245, 248, 0.85);
+    }
+
+    .photo-pop {
+      animation: popIn 0.72s cubic-bezier(0.18, 0.9, 0.32, 1.35) both;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.76) translateY(16px) rotate(-2deg);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-4px) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(0deg);
+      }
+    }
+
+    .compliment {
+      margin: 0;
+      text-align: center;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      font-style: italic;
+      min-height: 52px;
+      animation: textReveal 0.7s ease both;
+      transform-origin: center;
+    }
+
+    @keyframes textReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .pulse-heart {
+      display: inline-block;
+      margin-left: 6px;
+      animation: pulseHeart 1.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.28);
+      }
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, filter 0.18s ease;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+      );
+      transform: skewX(-22deg);
+      transition: left 0.45s ease;
+    }
+
+    .btn:hover::after {
+      left: 150%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.02);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(241, 69, 124, 0.28);
+    }
+
+    .btn-secret {
+      background: linear-gradient(135deg, #ff7aa6, #ff4f87);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(241, 69, 124, 0.33);
+      animation: blinkButton 1s ease-in-out infinite;
+    }
+
+    @keyframes blinkButton {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 rgba(255, 95, 143, 0.2);
+      }
+      50% {
+        opacity: 0.78;
+        box-shadow: 0 0 24px rgba(255, 95, 143, 0.42);
+      }
+    }
+
+    /* Финальная галерея */
+    .gallery-title {
+      text-align: center;
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      color: var(--text-main);
+      animation: textReveal 0.7s ease both;
+    }
+
+    .gallery-wrap {
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 6px;
+      animation: galleryRise 0.65s ease both;
+    }
+
+    @keyframes galleryRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gallery-wrap::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .gallery-wrap::-webkit-scrollbar-thumb {
+      background: rgba(255, 95, 143, 0.35);
+      border-radius: 999px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 10px;
+    }
+
+    .thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 20px rgba(176, 66, 108, 0.12);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      padding: 0;
+      animation: thumbAppear 0.5s ease both;
+    }
+
+    .thumb:nth-child(odd) {
+      animation-delay: 0.03s;
+    }
+
+    .thumb:nth-child(even) {
+      animation-delay: 0.08s;
+    }
+
+    @keyframes thumbAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.88);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .thumb:hover {
+      transform: translateY(-3px) scale(1.02) rotate(-1deg);
+      box-shadow: 0 14px 28px rgba(176, 66, 108, 0.18);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Универсальные модалки */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 24, 43, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(100%, 440px);
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(74, 24, 43, 0.24);
+      animation: modalRise 0.35s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .modal-card::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle, rgba(255,220,230,0.55), transparent 45%);
+      animation: modalGlow 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes modalGlow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes modalRise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-card h3,
+    .modal-card p,
+    .modal-card .btn {
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      color: var(--text-soft);
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .modal-card .btn {
+      width: 100%;
+    }
+
+    /* Просмотр фото */
+    .viewer {
+      width: min(100%, 1100px);
+      height: min(92vh, 900px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: modalRise 0.28s ease both;
+    }
+
+    .viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .viewer-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.7rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .viewer-close:hover {
+      transform: scale(1.06) rotate(90deg);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Сердечки-салют */
+    .burst-heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1200;
+      user-select: none;
+      opacity: 0;
+      animation: heartBurst var(--dur, 1200ms) ease-out forwards;
+      font-size: var(--size, 24px);
+      will-change: transform, opacity;
+    }
+
+    @keyframes heartBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+          scale(1.35)
+          rotate(var(--rot));
+      }
+    }
+
+    /* Мелкие сердечки при перелистывании */
+    .trail-heart {
+      position: fixed;
+      left: 50%;
+      top: 55%;
+      pointer-events: none;
+      user-select: none;
+      z-index: 30;
+      opacity: 0;
+      font-size: var(--size, 16px);
+      animation: trailFloat var(--dur, 900ms) ease-out forwards;
+    }
+
+    @keyframes trailFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 22px;
+      }
+
+      .card-title {
+        font-size: 1.45rem;
+      }
+
+      .page-content {
+        min-height: 510px;
+      }
+
+      .photo-stage {
+        height: 320px;
+        gap: 8px;
+      }
+
+      .photo-frame {
+        padding: 6px;
+        border-radius: 16px;
+      }
+
+      .compliment {
+        font-size: 0.99rem;
+      }
+
+      .gallery-wrap {
+        max-height: 390px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Уважение к reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .floating-heart,
+      .sparkle,
+      .orb,
+      .card,
+      .card::after,
+      .photo-frame,
+      .pulse-heart,
+      .btn-secret {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Дополнительный мягкий фон -->
+  <div class="bg-glow" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Летающие сердечки на фоне -->
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <!-- Блёстки -->
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="card">
+      <header class="card-header">
+        <h1 class="card-title">Для моей кисоньки ❤️</h1>
+        <p class="card-subtitle">Мини история о нас, которую можно листать</p>
+      </header>
+
+      <!-- Сюда JavaScript будет подставлять разные "страницы" -->
+      <div class="page-content" id="pageContent"></div>
+    </section>
+  </main>
+
+  <!-- Модалка для пасхалки -->
+  <div class="overlay" id="loveModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Я очень сильно люблю тебя и дорожу тобой! ❤️</h3>
+      <p>Ты правда сделала мою жизнь интересней и веселей, я очень рад что встретил тебя.</p>
+      <button class="btn btn-next" id="openGalleryBtn">Посмотреть все наши фото</button>
+    </div>
+  </div>
+
+  <!-- Модалка для просмотра фото в полном размере -->
+  <div class="overlay" id="imageModal" aria-hidden="true">
+    <div class="viewer">
+      <button class="viewer-close" id="closeImageModal" aria-label="Закрыть просмотр">×</button>
+      <img id="modalImage" src="" alt="Фото в полном размере" />
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       НАСТРОЙКИ И ДАННЫЕ
+       ---------------------------------------------------------
+       Здесь можно легко менять тексты, порядок страниц и фото.
+       Фото должны лежать строго в:
+       images/photo1.jpg ... images/photo20.jpg
+       ========================================================= */
+
+    // Вспомогательная функция: строим путь к фото по номеру
+    function getPhotoPath(number) {
+      return `images/photo${number}.jpg`;
+    }
+
+    // Все страницы открытки
+    // type:
+    // - normal  -> обычная страница с 1-3 фото и кнопкой "Следующая"
+    // - easter  -> предпоследняя страница с пасхалкой
+    // - gallery -> финальная страница с сеткой из всех 20 фото
+    const pages = [
+      {
+        type: "normal",
+        photos: [1],
+        text: "Ты самая самая красивая и милая."
+      },
+      {
+        type: "normal",
+        photos: [2, 3],
+        text: "Рядом с тобой я всегда счастлив находится."
+      },
+      {
+        type: "normal",
+        photos: [4, 5, 6],
+        text: "Ты всегда мне во всем помогала где я косячил и могла поддержать, спасибо тебе большое за это киса."
+      },
+      {
+        type: "normal",
+        photos: [7, 8],
+        text: "Ты правда самая лучшая девушка в моей жизни."
+      },
+      {
+        type: "normal",
+        photos: [9, 10, 11],
+        text: "Мне очень нравится вспоминать моменты когда мы с тобой ездили в Пермь на твой день рождения."
+      },
+      {
+        type: "normal",
+        photos: [12],
+        text: "Я очень люблю смотреть на тебя, слушать тебя и просто быть рядом."
+      },
+      {
+        type: "normal",
+        photos: [13, 14],
+        text: "Ты лучшее что могло со мной произойти."
+      },
+      {
+        type: "normal",
+        photos: [15, 16, 17],
+        text: "Каждая наша фотография — это напоминание о том, как я люблю тебя Миланочка."
+      },
+      {
+        type: "normal",
+        photos: [18],
+        text: "Я правда сам в шоке что смог настолько полюбить кого то и очень рад что это оказалась именно ты."
+      },
+      {
+        type: "easter",
+        photos: [19, 20],
+        text: "Я очень надеюсь что у нас будет все как у них, если что я не имею ввиду то что я умру:) Но это еще не все... Здесь спрятано кое-что очень важное."
+      },
+      {
+        type: "gallery",
+        text: "Все наши любимые моменты — в одном месте."
+      }
+    ];
+
+    const TOTAL_GALLERY_PHOTOS = 20;
+
+    /* =========================================================
+       DOM-ЭЛЕМЕНТЫ
+       ========================================================= */
+    const pageContent = document.getElementById("pageContent");
+    const floatingHearts = document.getElementById("floatingHearts");
+    const sparkles = document.getElementById("sparkles");
+
+    const loveModal = document.getElementById("loveModal");
+    const openGalleryBtn = document.getElementById("openGalleryBtn");
+
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const closeImageModal = document.getElementById("closeImageModal");
+
+    let currentPage = 0;
+
+    /* =========================================================
+       РЕНДЕР ФОНА
+       ========================================================= */
+    function createFloatingHearts(count = 26) {
+      const symbols = ["❤️", "💖", "💗", "💕"];
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = 12 + Math.random() * 24 + "px";
+        heart.style.animationDuration = 9 + Math.random() * 10 + "s";
+        heart.style.animationDelay = -(Math.random() * 18) + "s";
+        heart.style.opacity = 0.25 + Math.random() * 0.5;
+        heart.style.setProperty("--drift", (-30 + Math.random() * 60) + "px");
+        fragment.appendChild(heart);
+      }
+
+      floatingHearts.appendChild(fragment);
+    }
+
+    function createSparkles(count = 22) {
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < count; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.setProperty("--size", (4 + Math.random() * 10) + "px");
+        sparkle.style.setProperty("--dur", (3.5 + Math.random() * 4.5) + "s");
+        sparkle.style.setProperty("--delay", (Math.random() * 5) + "s");
+        fragment.appendChild(sparkle);
+      }
+
+      sparkles.appendChild(fragment);
+    }
+
+    /* =========================================================
+       ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+       ========================================================= */
+    function escapeHtml(text) {
+      const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      };
+
+      return String(text).replace(/[&<>"']/g, (m) => map[m]);
+    }
+
+    function buildPhotoStage(photoNumbers) {
+      return `
+        <div class="photo-stage photo-count-${photoNumbers.length}">
+          ${photoNumbers.map((photoNumber, index) => `
+            <div class="photo-frame photo-pop" style="animation-delay: ${index * 90}ms;">
+              <img src="${getPhotoPath(photoNumber)}" alt="Наше фото ${photoNumber}">
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function buildGalleryGrid() {
+      const items = Array.from({ length: TOTAL_GALLERY_PHOTOS }, (_, i) => i + 1)
+        .map((num, index) => `
+          <button class="thumb" type="button" data-photo="${num}" aria-label="Открыть фото ${num}" style="animation-delay:${Math.min(index * 35, 500)}ms;">
+            <img src="${getPhotoPath(num)}" alt="Миниатюра фото ${num}">
+          </button>
+        `)
+        .join("");
+
+      return `
+        <h3 class="gallery-title">Наша галерея ❤️</h3>
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            ${items}
+          </div>
+        </div>
+      `;
+    }
+
+    function launchPageTrail(count = 12) {
+      const symbols = ["❤️", "✨", "💕", "💗"];
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "trail-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const tx = (-120 + Math.random() * 240) + "px";
+        const ty = (-100 + Math.random() * 40) + "px";
+        const rot = (-180 + Math.random() * 360) + "deg";
+        const size = (12 + Math.random() * 16) + "px";
+        const dur = (700 + Math.random() * 500) + "ms";
+
+        heart.style.setProperty("--tx", tx);
+        heart.style.setProperty("--ty", ty);
+        heart.style.setProperty("--rot", rot);
+        heart.style.setProperty("--size", size);
+        heart.style.setProperty("--dur", dur);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1300);
+      }
+    }
+
+    /* =========================================================
+       РЕНДЕР СТРАНИЦЫ
+       ========================================================= */
+    function renderPage() {
+      const page = pages[currentPage];
+      const isGallery = page.type === "gallery";
+      const pageLabel = isGallery
+        ? "Финальная страница"
+        : `Страница ${currentPage + 1} из ${pages.length - 1}`;
+
+      let html = `
+        <div class="page-shell">
+          <div style="text-align:center;">
+            <div class="page-badge">${pageLabel}</div>
+          </div>
+      `;
+
+      if (page.type === "normal" || page.type === "easter") {
+        html += buildPhotoStage(page.photos);
+        html += `
+          <p class="compliment">
+            ${escapeHtml(page.text)}
+            <span class="pulse-heart">❤️</span>
+          </p>
+        `;
+      }
+
+      if (page.type === "normal") {
+        html += `
+          <div class="actions">
+            <button class="btn btn-next" id="nextBtn" type="button">Следующая ➔</button>
+          </div>
+        `;
+      }
+
+      if (page.type === "easter") {
+        html += `
+          <div class="actions">
+            <button class="btn btn-secret" id="secretBtn" type="button">Нажми сюда ❤️</button>
+          </div>
+        `;
+      }
+
+      if (page.type === "gallery") {
+        html += `
+          <p class="compliment">
+            ${escapeHtml(page.text)}
+            <span class="pulse-heart">❤️</span>
+          </p>
+          ${buildGalleryGrid()}
+        `;
+      }
+
+      html += `</div>`;
+
+      pageContent.innerHTML = html;
+      bindPageEvents();
+    }
+
+    function goToPage(index) {
+      if (index < 0 || index >= pages.length) return;
+
+      pageContent.classList.add("fade-out");
+
+      setTimeout(() => {
+        currentPage = index;
+        renderPage();
+
+        pageContent.classList.remove("fade-out");
+        pageContent.classList.add("fade-in");
+        pageContent.classList.add("page-turn");
+
+        launchPageTrail();
+
+        setTimeout(() => {
+          pageContent.classList.remove("fade-in");
+          pageContent.classList.remove("page-turn");
+        }, 650);
+      }, 280);
+    }
+
+    /* =========================================================
+       СОБЫТИЯ СТРАНИЦ
+       ========================================================= */
+    function bindPageEvents() {
+      const nextBtn = document.getElementById("nextBtn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          goToPage(currentPage + 1);
+        });
+      }
+
+      const secretBtn = document.getElementById("secretBtn");
+      if (secretBtn) {
+        secretBtn.addEventListener("click", handleSecretClick);
+      }
+
+      const thumbs = pageContent.querySelectorAll(".thumb");
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener("click", () => {
+          const photoNumber = thumb.getAttribute("data-photo");
+          openImageModal(getPhotoPath(photoNumber), `Фото ${photoNumber}`);
+        });
+      });
+    }
+
+    /* =========================================================
+       ПАСХАЛКА: САЛЮТ И МОДАЛКА
+       ========================================================= */
+    function handleSecretClick() {
+      launchHeartExplosion();
+
+      setTimeout(() => {
+        openLoveModal();
+      }, 500);
+    }
+
+    function launchHeartExplosion(count = 42) {
+      const symbols = ["❤️", "💖", "💕", "💘", "💗", "✨"];
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement("span");
+        heart.className = "burst-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 100 + Math.random() * 260;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        const rotate = (-220 + Math.random() * 440) + "deg";
+
+        heart.style.setProperty("--tx", `${tx}px`);
+        heart.style.setProperty("--ty", `${ty}px`);
+        heart.style.setProperty("--rot", rotate);
+        heart.style.setProperty("--size", `${16 + Math.random() * 24}px`);
+        heart.style.setProperty("--dur", `${900 + Math.random() * 500}ms`);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1600);
+      }
+    }
+
+    function openLoveModal() {
+      loveModal.classList.add("visible");
+      loveModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeLoveModal() {
+      loveModal.classList.remove("visible");
+      loveModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    openGalleryBtn.addEventListener("click", () => {
+      closeLoveModal();
+      goToPage(pages.length - 1);
+    });
+
+    loveModal.addEventListener("click", (event) => {
+      if (event.target === loveModal) {
+        closeLoveModal();
+      }
+    });
+
+    /* =========================================================
+       МОДАЛКА ПОЛНОРАЗМЕРНОГО ФОТО
+       ========================================================= */
+    function openImageModal(src, alt) {
+      modalImage.src = src;
+      modalImage.alt = alt || "Фото в полном размере";
+      imageModal.classList.add("visible");
+      imageModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeFullImageModal() {
+      imageModal.classList.remove("visible");
+      imageModal.setAttribute("aria-hidden", "true");
+      modalImage.src = "";
+      document.body.classList.remove("modal-open");
+    }
+
+    closeImageModal.addEventListener("click", closeFullImageModal);
+
+    imageModal.addEventListener("click", (event) => {
+      if (event.target === imageModal) {
+        closeFullImageModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeLoveModal();
+        closeFullImageModal();
+      }
+    });
+
+    /* =========================================================
+       ИНИЦИАЛИЗАЦИЯ
+       ========================================================= */
+    createFloatingHearts();
+    createSparkles();
+    renderPage();
+  </script>
+</body>
+</html>
